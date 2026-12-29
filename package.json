@@ -1,0 +1,22 @@
+{
+  "name": "lab10-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CSE343 Lab 10: Docker, MongoDB, Railway and GitHub Actions",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "jest --runInBand"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "mongoose": "^8.21.0"
+  },
+  "devDependencies": {
+    "jest": "^30.2.0",
+    "supertest": "^7.2.2"
+  }
+}
