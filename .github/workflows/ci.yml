@@ -21,3 +21,9 @@ jobs:
       - run: npm test
       - name: Docker build check
         run: docker build -t lab10-backend .
+      - name: Install frontend dependencies
+        run: npm ci --prefix client
+      - name: Build React frontend
+        run: npm run build --prefix client
+      - name: Frontend Docker build check
+        run: docker build -t lab10-frontend ./client

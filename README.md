@@ -1,6 +1,6 @@
 # CSE343 Web Development — Lab 10
 
-This standalone Express + MongoDB backend implements the six required Lab 10 tasks. The bonus React frontend is not included.
+This standalone Express + MongoDB backend implements the six required Lab 10 tasks. The bonus React frontend is included in the client/ directory.
 
 ## 1. Setup and local test
 
@@ -133,3 +133,33 @@ Useful additional evidence:
 - [ ] Wait for CI enabled and the failed deployment being skipped
 
 On Windows press Win + Shift + S to capture each screenshot. Do not expose credentials or Railway variable values in screenshots.
+
+
+## Bonus: Run the React frontend locally
+
+Start the backend and database with Docker Compose from repository root:
+
+```bash
+docker compose up --build
+```
+
+In a second terminal:
+
+```bash
+cd client
+npm ci
+npm run dev
+```
+
+Open http://localhost:5173. The page shows the live backend and MongoDB connection.
+You can create a task, reload the page and confirm its data is persisted.
+
+## Bonus: Deploy React as a separate Railway service
+
+1. In the existing Railway project, add a second GitHub service from this same repository.
+2. Set the frontend service Root Directory to `/client`. Railway builds client/Dockerfile.
+3. Under frontend Variables, set VITE_API_URL to the real public URL of the backend (without /api/health or a trailing slash).
+4. Generate a public domain for the frontend service. Railway will inject PORT; its nginx container defaults to 8080.
+5. Under the **backend** service Variables set CLIENT_URL to the frontend's complete public HTTPS origin (no trailing slash).
+6. Deploy both service configurations. Open the frontend domain and verify both connection indicators. Add a sample non-sensitive task to confirm MongoDB persistence.
+7. Capture the frontend and the two separate services for the bonus evidence.

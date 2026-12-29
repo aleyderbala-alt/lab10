@@ -6,3 +6,5 @@ node_modules
 .github
 coverage
 *.log
+
+client

@@ -1,7 +1,17 @@
 const express = require("express");
 const mongoose = require("mongoose");
+const cors = require("cors");
 
 const app = express();
+const allowedOrigins = process.env.CLIENT_URL
+    ? process.env.CLIENT_URL.split(",").map(origin => origin.trim().replace(/\/+$/, ""))
+    : ["http://localhost:5173", "http://localhost:4173"];
+
+app.use(cors({
+    origin(origin, callback) {
+        callback(null, !origin || allowedOrigins.includes(origin));
+    }
+}));
 app.use(express.json());
 
 const todoSchema = new mongoose.Schema({

@@ -1,0 +1,55 @@
+:root {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #192b3c;
+    background: #f3f6f8;
+    font-synthesis: none;
+    line-height: 1.5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button,input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+button:focus-visible,input:focus-visible,a:focus-visible { outline: 3px solid #71b5c8; outline-offset: 3px; }
+.header { background: #142b3b; color: white; min-height: 76px; display: flex; justify-content: space-between; align-items: center; padding: 16px max(24px, calc((100% - 1000px)/2)); gap: 18px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 750; white-space: nowrap; font-size: 17px; }
+.brand-mark { width: 39px; height: 39px; background: #2c7779; border-radius: 11px; display: grid; place-content: center; font-weight: 850; font-size: 15px; line-height: 1; display: flex; align-items:center; justify-content:center; }
+.brand-mark span { font-size: 12px; }
+.course { color: #b9cbd4; font-size: 13px; text-align: right; }
+main { max-width: 1000px; padding: 48px 24px 32px; margin: auto; }
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
+h1 { font-size: clamp(28px,4vw,39px); letter-spacing: -1.5px; line-height: 1.2; margin: 0 0 7px; }
+p { margin: 0; }
+.hero p, .status-card p { color: #617482; font-size: 14px; }
+.secondary, .primary { border: 1px solid #d2dee3; border-radius: 9px; padding: 12px 18px; font-weight: 700; white-space: nowrap; }
+.secondary { background: #fff; color: #265661; }
+.secondary:hover { background: #e8eff2; }
+.primary { background: #216a6b; border-color: #216a6b; color: white; }
+.primary:hover:not(:disabled) { background: #164e50; }
+.statuses { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin-bottom: 24px; }
+.status-card, .tasks { background: white; border: 1px solid #dce5e9; border-radius: 16px; padding: 22px; box-shadow: 0 4px 18px rgba(25,43,60,.035); }
+.status-heading { display: flex; align-items: center; gap: 9px; justify-content: space-between; color: #48616d; font-size: 14px; font-weight: 650; }
+.status-dot { width: 11px; height: 11px; border-radius: 50%; background: #cf943b; box-shadow: 0 0 0 5px #f9f0dc; }
+.status-dot.online { background: #26835b; box-shadow: 0 0 0 5px #e5f4eb; }
+.status-dot.offline { background: #b64c4c; box-shadow: 0 0 0 5px #fae8e7; }
+.status-card strong { display: block; font-size: 25px; margin: 10px 0 4px; letter-spacing: -.5px; }
+.tasks { padding: 26px; }
+.task-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 10px; }
+h2 { font-size: 21px; margin: 0; letter-spacing: -.4px; }
+.count { color: #55717c; font-size: 13px; font-weight: 650; padding: 5px 10px; background: #edf4f5; border-radius: 20px; }
+.form { display: flex; gap: 10px; }
+input { color: #172b39; background: #f9fbfc; border: 1px solid #cbd9df; border-radius: 9px; padding: 12px 14px; min-width: 0; flex: 1; }
+ul { padding: 0; list-style: none; margin: 20px 0 0; border-top: 1px solid #e5ecef; }
+li { display: flex; align-items: center; gap: 13px; padding: 15px 0; border-bottom: 1px solid #e5ecef; }
+li:last-child { border-bottom: 0; padding-bottom: 0; }
+.task-icon { color: #377d7e; font-size: 22px; }
+.task-title { flex: 1; overflow-wrap: anywhere; }
+.task-status { color: #607681; font-size: 13px; }
+.empty { padding: 34px 8px 16px; text-align: center; color: #677b87; }
+.error,.notice { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+.error { background: #fff1f0; color: #9a3737; }
+.notice { background: #edf8f1; color: #21613d; }
+footer { padding: 18px 2px; font-size: 12px; color: #617482; overflow-wrap: anywhere; }
+footer a { color: #216a6b; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); }
+@media(max-width: 640px) { main { padding-top: 28px; } .hero { align-items: flex-start; flex-direction: column; gap: 14px; } .statuses { grid-template-columns: 1fr; gap: 12px; } .tasks { padding: 18px; } .form { flex-direction: column; } }
